@@ -1,7 +1,5 @@
 <?php
 
-session_start();
-
 $isPostReq = $_SERVER['REQUEST_METHOD'] === 'POST';
 if ($isPostReq) {
   // check for empty state
