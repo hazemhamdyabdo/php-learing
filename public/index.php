@@ -4,9 +4,7 @@ require "../app/Database.php";
 require "../app/TaskRepository.php";
 
 $repository = new TaskRepository();
-$tasks = $repository->getAll();
 
-require "./views/tasks.php";
 
 
 $isPost = $_SERVER['REQUEST_METHOD'] === "POST";
@@ -25,13 +23,42 @@ if ($isPost) {
 $query = $_GET['action'] ?? null;
 
 if ($isGet && $query) {
-  $id = $_GET['id'];
-  if ($id && $query === "delete") {
-    $repository->delete($id);
-  } else if ($query === 'toggle') {
-    $newStatus = $_GET['status'];
-    $repository->toggle($id, $newStatus);
-  }
+  $id = $_GET['id'] ?? null;
 
-  header('Location: /public');
+  switch ($query) {
+    case 'delete':
+      $repository->delete($id);
+      header('Location: /public');
+
+      exit;
+    case 'toggle':
+      $newStatus = $_GET['status'];
+      $repository->toggle($id, $newStatus);
+      header('Location: /public');
+
+      exit;
+    case 'filter':
+      $filteredType = $_GET['type'] ?? null;
+      $orderBy =  $_GET['order'] ?? null;
+
+      $filter = [];
+
+      $filter['taskStatus'] =  $filteredType;
+
+      if ($orderBy) {
+        $filter['order'] = $orderBy;
+      }
+
+      $tasks = $repository->getAll($filter);
+      // var_dump($tasks);
+      // header('Location: /public/views/tasks.php');
+      require "./views/tasks.php";
+
+      exit;
+  }
 }
+
+$tasks = $repository->getAll();
+
+
+require "./views/tasks.php";

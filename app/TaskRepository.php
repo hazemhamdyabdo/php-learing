@@ -1,7 +1,6 @@
 <?php
 class TaskRepository
 {
-  // public static $pdo = DATABASE::getConnection();
   private $pdo;
 
   public function __construct($pdo = null)
@@ -9,11 +8,46 @@ class TaskRepository
     $this->pdo = $pdo ?? DATABASE::getConnection();
   }
 
-  public function getAll()
+  public function getAll($filters = [])
 
   {
-    $allTasks = $this->pdo->query('SELECT * FROM tasks')->fetchAll();
-    return $allTasks;
+    $sql = 'SELECT * FROM tasks';
+    $params = [];
+    $conditions = [];
+
+
+    if (isset($filters['taskStatus'])) {
+      $params['taskStatus'] = (int) $filters['taskStatus'];
+      $conditions[] = 'is_done = :taskStatus';
+    }
+
+
+    if (!empty($conditions)) {
+      $sql .= ' WHERE ' .  implode(' AND ', $conditions);
+    }
+
+    $orderDir = "DESC";
+
+    if (isset($filters['order'])) {
+      $allowedOrders = [
+        'asc' => 'ASC',
+        'desc' => 'DESC'
+      ];
+
+      $order = strtolower($filters['order']);
+
+      if (isset($allowedOrders[$order])) {
+        $orderDir = $allowedOrders[$order];
+      }
+    }
+
+    $sql .= " ORDER BY id $orderDir";
+
+
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute($params);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
   }
   public  function create($title)
   {
