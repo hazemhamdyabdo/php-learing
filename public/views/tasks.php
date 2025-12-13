@@ -1,7 +1,5 @@
 <?php
 
-// $tasks = $taskRepository->getAll();
-// var_dump()
 
 ?>
 

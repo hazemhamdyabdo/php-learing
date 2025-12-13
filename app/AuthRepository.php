@@ -2,8 +2,6 @@
 
 class AuthRepository
 {
-
-
   private $pdo;
 
   public function __construct()
