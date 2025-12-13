@@ -13,10 +13,16 @@ class TaskRepository
   public function getAll($filters = [])
   {
 
+    if (!$this->currentUserId) {
+      throw new Exception("unauthorized ", 401);
+    }
+
     $query = buildGetQuery($filters, 'tasks');
 
     $stmt = $this->pdo->prepare($query['sql']);
     $stmt->execute($query['params']);
+    // var_dump($stmt->fetchAll(PDO::FETCH_ASSOC));
+    // exit();
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
   }
   public function create($title)

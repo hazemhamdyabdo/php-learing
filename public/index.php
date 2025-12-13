@@ -51,9 +51,10 @@ if ($page) {
       break;
 
   }
-} else {
-  header("Location:  /public?page=login");
 }
+// } else {
+//   header("Location:  /public?page=login");
+// }
 
 $query = $_GET['action'] ?? null;
 if ($isGet && $query) {
@@ -77,15 +78,15 @@ if ($isGet && $query) {
 
       $filter = [];
 
-      $filter['conditionals']['taskStatus'] = $filteredType;
+      $filter['taskStatus'] = $filteredType;
 
       if ($orderBy) {
         $filter['order'] = $orderBy;
       }
 
       $tasks = $taskRepository->getAll($filter);
-      require "./views/tasks.php";
+    // require "./views/tasks.php";
 
-      exit;
+    // exit;
   }
 }
