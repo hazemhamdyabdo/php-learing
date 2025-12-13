@@ -11,6 +11,19 @@
 
   <h1>Login with you account</h1>
 
+  <form action="post">
+    <div>
+      <label for="email"> email</label>
+      <input type="email" name="email" id="email">
+    </div>
+    <div>
+      <label for="password"> password</label>
+      <input type="password" name="password" id="password">
+    </div>
+
+    <button type="submit">login</button>
+  </form>
+
 
 
 </body>

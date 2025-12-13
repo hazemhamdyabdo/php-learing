@@ -9,6 +9,8 @@ $repository = new TaskRepository();
 $isPost = $_SERVER['REQUEST_METHOD'] === "POST";
 $isGet = $_SERVER['REQUEST_METHOD'] === "GET";
 
+
+
 if ($isPost) {
   $title = $_POST['title'] ?? null;
 
@@ -20,10 +22,31 @@ if ($isPost) {
 
 
 $query = $_GET['action'] ?? null;
-$page = $_GET['page'];
+$page = $_GET['page'] ?? null;
 
-if ($isGet && $page) {
+switch ($page) {
+  case 'login':
+    require "./views/login.php";
+    break;
+
+  case 'register':
+    require "./views/register.php";
+    break;
+
+  case 'tasks':
+    if (!isset($_SESSION['user'])) {
+      header("Location:  /public/login.php?page=login");
+      exit;
+    }
+    require "./views/tasks.php";
+    break;
+
+    // case 'logout':
+    //   require "./views/logout.php";
+    //   break;
+
 }
+
 
 if ($isGet && $query) {
   $id = $_GET['id'] ?? null;
@@ -53,8 +76,6 @@ if ($isGet && $query) {
       }
 
       $tasks = $repository->getAll($filter);
-      // var_dump($tasks);
-      // header('Location: /public/views/tasks.php');
       require "./views/tasks.php";
 
       exit;
@@ -64,4 +85,4 @@ if ($isGet && $query) {
 
 $tasks = $repository->getAll();
 
-require "./views/tasks.php";
+// require "./views/tasks.php";
