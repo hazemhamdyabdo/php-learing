@@ -23,28 +23,36 @@ if ($isPost) {
 
 // routes
 $page = $_GET['page'] ?? null;
-switch ($page) {
-  case 'login':
-    require "./views/login.php";
-    break;
+if ($page) {
+  switch ($page) {
+    case 'login':
+      require "./views/login.php";
+      break;
 
-  case 'register':
-    require "./views/register.php";
-    break;
+    case 'register':
+      require "./views/register.php";
+      break;
 
-  case 'tasks':
-    if (!isset($_SESSION['user'])) {
-      header("Location:  /public/login.php?page=login");
-      exit;
-    }
-    $tasks = $taskRepository->getAll();
-    require "./views/tasks.php";
-    break;
+    case 'tasks':
+      if (!isset($_SESSION['user'])) {
+        header("Location:  /public?page=login");
+        exit;
+      }
+      $tasks = $taskRepository->getAll();
+      require "./views/tasks.php";
+      break;
 
-  case 'logout':
-    require "./views/logout.php";
-    break;
+    case 'logout':
+      require "./views/logout.php";
+      break;
 
+    default:
+      require "./views/404.php";
+      break;
+
+  }
+} else {
+  header("Location:  /public?page=login");
 }
 
 $query = $_GET['action'] ?? null;
