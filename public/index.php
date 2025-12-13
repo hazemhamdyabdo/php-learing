@@ -41,9 +41,9 @@ switch ($page) {
     require "./views/tasks.php";
     break;
 
-  // case 'logout':
-  //   require "./views/logout.php";
-  //   break;
+  case 'logout':
+    require "./views/logout.php";
+    break;
 
 }
 

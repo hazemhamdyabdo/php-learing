@@ -7,7 +7,7 @@ class TaskRepository
   public function __construct($pdo = null)
   {
     $this->pdo = $pdo ?? DATABASE::getConnection();
-    $this->currentUserId = $_SESSION['user']['id'];
+    $this->currentUserId = $_SESSION['user']['id'] ?? null;
   }
 
   public function getAll($filters = [])
