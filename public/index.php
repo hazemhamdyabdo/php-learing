@@ -20,6 +20,10 @@ if ($isPost) {
 
 
 $query = $_GET['action'] ?? null;
+$page = $_GET['page'];
+
+if ($isGet && $page) {
+}
 
 if ($isGet && $query) {
   $id = $_GET['id'] ?? null;
@@ -56,6 +60,7 @@ if ($isGet && $query) {
       exit;
   }
 }
+
 
 $tasks = $repository->getAll();
 
