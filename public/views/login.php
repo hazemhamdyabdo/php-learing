@@ -3,7 +3,7 @@
 if ($isPost) {
   $conditionals = $_POST;
   var_dump($conditionals);
-  $user =  $authRepository->login($conditionals);
+  $user = $authRepository->login($conditionals);
 
   $_SESSION['user'] = $user;
 

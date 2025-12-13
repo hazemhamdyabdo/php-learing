@@ -23,7 +23,7 @@ class AuthRepository
   public function login($credentials)
   {
     var_dump($credentials);
-    $user =  $this->pdo->prepare('SELECT * FROM users where email = (:email)');
+    $user = $this->pdo->prepare('SELECT * FROM users where email = (:email)');
     $user->execute(['email' => $credentials['email']]);
     // check if existing
     $currentUser = $user->fetch(PDO::FETCH_ASSOC);

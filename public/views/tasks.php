@@ -53,10 +53,10 @@
     <?php
     foreach ($tasks as $task) {
       $isDone = $task['is_done'] !== 0;
-      $taskStatus =  $isDone ? 'DONE' : 'NOT DONE';
+      $taskStatus = $isDone ? 'DONE' : 'NOT DONE';
       $newStatus = $isDone ? 0 : 1;
 
-      echo '<li>' . $task['title'] . " " . $taskStatus . '</li>' .  "<a href='/public?action=delete&id=$task[id]' style='color:red;'>delete</a>" . " " . "<a href='/public?action=toggle&id=$task[id]&status=$newStatus' style='color:green;'>toggle</a>";
+      echo '<li>' . $task['title'] . " " . $taskStatus . '</li>' . "<a href='/public?action=delete&id=$task[id]' style='color:red;'>delete</a>" . " " . "<a href='/public?action=toggle&id=$task[id]&status=$newStatus' style='color:green;'>toggle</a>";
     }
     ?>
   </ul>

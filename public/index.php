@@ -5,16 +5,11 @@ require "../app/Database.php";
 require "../app/TaskRepository.php";
 require "../app/AuthRepository.php";
 
-
-
 $taskRepository = new TaskRepository();
 $authRepository = new AuthRepository();
 
-
 $isPost = $_SERVER['REQUEST_METHOD'] === "POST";
 $isGet = $_SERVER['REQUEST_METHOD'] === "GET";
-
-
 
 if ($isPost) {
   $title = $_POST['title'] ?? null;
@@ -24,9 +19,6 @@ if ($isPost) {
     header('Location: /public?page=tasks');
   }
 }
-
-
-$query = $_GET['action'] ?? null;
 
 // routes
 $page = $_GET['page'] ?? null;
@@ -48,13 +40,13 @@ switch ($page) {
     require "./views/tasks.php";
     break;
 
-    // case 'logout':
-    //   require "./views/logout.php";
-    //   break;
+  // case 'logout':
+  //   require "./views/logout.php";
+  //   break;
 
 }
 
-
+$query = $_GET['action'] ?? null;
 if ($isGet && $query) {
   $id = $_GET['id'] ?? null;
 
@@ -72,11 +64,11 @@ if ($isGet && $query) {
       exit;
     case 'filter':
       $filteredType = $_GET['type'] ?? null;
-      $orderBy =  $_GET['order'] ?? null;
+      $orderBy = $_GET['order'] ?? null;
 
       $filter = [];
 
-      $filter['taskStatus'] =  $filteredType;
+      $filter['taskStatus'] = $filteredType;
 
       if ($orderBy) {
         $filter['order'] = $orderBy;
@@ -88,8 +80,3 @@ if ($isGet && $query) {
       exit;
   }
 }
-
-
-
-
-// require "./views/tasks.php";
