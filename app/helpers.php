@@ -1,8 +1,8 @@
 <?php
 
-function buildGetQuery($filters)
+function buildGetQuery($filters, $tableName)
 {
-  $sql = 'SELECT * FROM tasks WHERE user_id = (:userId)';
+  $sql = "SELECT * FROM $tableName WHERE user_id = (:userId)";
 
   $conditions = [];
   $params =

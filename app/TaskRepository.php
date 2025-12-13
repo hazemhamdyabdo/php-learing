@@ -12,7 +12,8 @@ class TaskRepository
 
   public function getAll($filters = [])
   {
-    $query = buildGetQuery($filters);
+
+    $query = buildGetQuery($filters, 'tasks');
 
     $stmt = $this->pdo->prepare($query['sql']);
     $stmt->execute($query['params']);

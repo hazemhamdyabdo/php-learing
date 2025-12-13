@@ -69,7 +69,7 @@ if ($isGet && $query) {
 
       $filter = [];
 
-      $filter['taskStatus'] = $filteredType;
+      $filter['conditionals']['taskStatus'] = $filteredType;
 
       if ($orderBy) {
         $filter['order'] = $orderBy;
