@@ -24,12 +24,18 @@ class AuthRepository
   }
   public function login($credentials)
   {
+    var_dump($credentials);
     $user =  $this->pdo->prepare('SELECT * FROM users where email = (:email)');
     $user->execute(['email' => $credentials['email']]);
     // check if existing
-    $currentUser = $user->fetchAll(PDO::FETCH_ASSOC);
-    var_dump($currentUser);
+    $currentUser = $user->fetch(PDO::FETCH_ASSOC);
+    var_dump("currentUser $currentUser");
 
     $isCorrectPassword = password_verify($credentials['password'], $currentUser['password']);
+    if ($isCorrectPassword) {
+      return $currentUser;
+    } else {
+      // throw error
+    }
   }
 }

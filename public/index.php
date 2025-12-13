@@ -1,9 +1,14 @@
 <?php
+session_start();
 require '../config/db.php';
 require "../app/Database.php";
 require "../app/TaskRepository.php";
+require "../app/AuthRepository.php";
 
-$repository = new TaskRepository();
+
+
+$taskRepository = new TaskRepository();
+$authRepository = new AuthRepository();
 
 
 $isPost = $_SERVER['REQUEST_METHOD'] === "POST";
@@ -15,9 +20,9 @@ if ($isPost) {
   $title = $_POST['title'] ?? null;
 
   if ($title) {
-    $repository->create($title);
+    $taskRepository->create($title);
+    header('Location: /public?page=tasks');
   }
-  header('Location: /public/login.php?page=login');
 }
 
 
@@ -39,6 +44,7 @@ switch ($page) {
       header("Location:  /public/login.php?page=login");
       exit;
     }
+    $tasks = $taskRepository->getAll();
     require "./views/tasks.php";
     break;
 
@@ -54,14 +60,14 @@ if ($isGet && $query) {
 
   switch ($query) {
     case 'delete':
-      $repository->delete($id);
-      header('Location: /public');
+      $taskRepository->delete($id);
+      header('Location: /public?page=tasks');
 
       exit;
     case 'toggle':
       $newStatus = $_GET['status'];
-      $repository->toggle($id, $newStatus);
-      header('Location: /public');
+      $taskRepository->toggle($id, $newStatus);
+      header('Location: /public?page=tasks');
 
       exit;
     case 'filter':
@@ -76,7 +82,7 @@ if ($isGet && $query) {
         $filter['order'] = $orderBy;
       }
 
-      $tasks = $repository->getAll($filter);
+      $tasks = $taskRepository->getAll($filter);
       require "./views/tasks.php";
 
       exit;
@@ -84,6 +90,6 @@ if ($isGet && $query) {
 }
 
 
-$tasks = $repository->getAll();
+
 
 // require "./views/tasks.php";

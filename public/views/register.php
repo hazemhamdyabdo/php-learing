@@ -1,5 +1,11 @@
 <?php
 
+if ($isPost) {
+  $conditionals = $_POST;
+  $authRepository->register($conditionals);
+  header("Location:  /public?page=login");
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -15,7 +21,7 @@
   <h1> Register you details now </h1>
 
 
-  <form action="post">
+  <form method="post">
 
     <div>
       <label for="name"> name</label>

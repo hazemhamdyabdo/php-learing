@@ -1,7 +1,8 @@
 <?php
 
-// $repository = new TaskRepository();
-// $tasks = $repository->getAll();
+// $tasks = $taskRepository->getAll();
+// var_dump()
+
 ?>
 
 <!DOCTYPE html>
@@ -41,7 +42,7 @@
   <h3> Tasks </h3>
   <section style="display: flex; flex-direction: column; gap: 1rem;">
     <div class="btn-container">
-      <a href="/public" class="block">all</a>
+      <a href="/public?page=tasks" class="block">all</a>
       <a href="/public?action=filter&type=1" class="block">done</a>
       <a href="/public?action=filter&type=0" class="block">undone</a>
     </div>

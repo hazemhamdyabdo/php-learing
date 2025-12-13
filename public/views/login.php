@@ -1,5 +1,16 @@
 <?php
 
+if ($isPost) {
+  $conditionals = $_POST;
+  var_dump($conditionals);
+  $user =  $authRepository->login($conditionals);
+
+  $_SESSION['user'] = $user;
+
+  header("Location:  /public?page=tasks");
+}
+
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -14,7 +25,7 @@
 
   <h1>Login with you account</h1>
 
-  <form action="post">
+  <form method="post">
     <div>
       <label for="email"> email</label>
       <input type="email" name="email" id="email">

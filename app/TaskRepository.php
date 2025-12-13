@@ -2,10 +2,12 @@
 class TaskRepository
 {
   private $pdo;
+  private $currentUserId;
 
   public function __construct($pdo = null)
   {
     $this->pdo = $pdo ?? DATABASE::getConnection();
+    $this->currentUserId = $_SESSION['user']['id'];
   }
 
   public function getAll($filters = [])
@@ -15,6 +17,9 @@ class TaskRepository
     $params = [];
     $conditions = [];
 
+
+    $params['userId'] = (int) $this->currentUserId;
+    $conditions[] = 'user_id = :userId';
 
     if (isset($filters['taskStatus'])) {
       $params['taskStatus'] = (int) $filters['taskStatus'];
@@ -51,8 +56,8 @@ class TaskRepository
   }
   public  function create($title)
   {
-    $stmt = $this->pdo->prepare("INSERT INTO tasks (title) VALUES (:title)");
-    $stmt->execute(['title' => $title]);
+    $stmt = $this->pdo->prepare("INSERT INTO tasks (title,user_id) VALUES (:title,:userId)");
+    $stmt->execute(['title' => $title, 'userId' => $this->currentUserId]);
   }
   public  function toggle($taskID, $taskStatus)
   {
