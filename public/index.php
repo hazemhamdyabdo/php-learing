@@ -17,13 +17,14 @@ if ($isPost) {
   if ($title) {
     $repository->create($title);
   }
-  header('Location: /public');
+  header('Location: /public/login.php?page=login');
 }
 
 
 $query = $_GET['action'] ?? null;
-$page = $_GET['page'] ?? null;
 
+// routes
+$page = $_GET['page'] ?? null;
 switch ($page) {
   case 'login':
     require "./views/login.php";
