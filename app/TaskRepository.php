@@ -7,50 +7,16 @@ class TaskRepository
   public function __construct($pdo = null)
   {
     $this->pdo = $pdo ?? DATABASE::getConnection();
-    $this->currentUserId = $_SESSION['user']['id'];
+    $this->currentUserId = $_SESSION['user']['id'] ?? null;
   }
 
   public function getAll($filters = [])
   {
-    $sql = 'SELECT * FROM tasks';
-    $params = [];
-    $conditions = [];
 
+    $query = buildGetQuery($filters, 'tasks');
 
-    $params['userId'] = (int) $this->currentUserId;
-    $conditions[] = 'user_id = :userId';
-
-    if (isset($filters['taskStatus'])) {
-      $params['taskStatus'] = (int) $filters['taskStatus'];
-      $conditions[] = 'is_done = :taskStatus';
-    }
-
-
-    if (!empty($conditions)) {
-      $sql .= ' WHERE ' . implode(' AND ', $conditions);
-    }
-
-    $orderDir = "DESC";
-
-    if (isset($filters['order'])) {
-      $allowedOrders = [
-        'asc' => 'ASC',
-        'desc' => 'DESC'
-      ];
-
-      $order = strtolower($filters['order']);
-
-      if (isset($allowedOrders[$order])) {
-        $orderDir = $allowedOrders[$order];
-      }
-    }
-
-    $sql .= " ORDER BY id $orderDir";
-
-
-    $stmt = $this->pdo->prepare($sql);
-    $stmt->execute($params);
-
+    $stmt = $this->pdo->prepare($query['sql']);
+    $stmt->execute($query['params']);
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
   }
   public function create($title)

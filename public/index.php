@@ -2,6 +2,7 @@
 session_start();
 require '../config/db.php';
 require "../app/Database.php";
+require '../app/helpers.php';
 require "../app/TaskRepository.php";
 require "../app/AuthRepository.php";
 
@@ -40,9 +41,9 @@ switch ($page) {
     require "./views/tasks.php";
     break;
 
-  // case 'logout':
-  //   require "./views/logout.php";
-  //   break;
+  case 'logout':
+    require "./views/logout.php";
+    break;
 
 }
 
@@ -68,7 +69,7 @@ if ($isGet && $query) {
 
       $filter = [];
 
-      $filter['taskStatus'] = $filteredType;
+      $filter['conditionals']['taskStatus'] = $filteredType;
 
       if ($orderBy) {
         $filter['order'] = $orderBy;
