@@ -2,6 +2,7 @@
 session_start();
 require '../config/db.php';
 require "../app/Database.php";
+require '../app/helpers.php';
 require "../app/TaskRepository.php";
 require "../app/AuthRepository.php";
 
