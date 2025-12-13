@@ -6,7 +6,6 @@ require "../app/TaskRepository.php";
 $repository = new TaskRepository();
 
 
-
 $isPost = $_SERVER['REQUEST_METHOD'] === "POST";
 $isGet = $_SERVER['REQUEST_METHOD'] === "GET";
 
@@ -59,6 +58,5 @@ if ($isGet && $query) {
 }
 
 $tasks = $repository->getAll();
-
 
 require "./views/tasks.php";
